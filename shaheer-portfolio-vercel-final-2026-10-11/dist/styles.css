@@ -600,10 +600,9 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
 .story-research ul { display: grid; gap: 8px; margin: 0; padding-inline-start: 1.25rem; line-height: 1.55; }
 .research-panel {
   padding: clamp(20px, 4vw, 32px);
-  border: 1px solid var(--line);
-  border-radius: 20px;
+  border-block: 1px solid var(--line);
   color: var(--text);
-  background-color: var(--panel);
+  background-color: transparent;
   transition: transform .38s cubic-bezier(.2,.7,.2,1), background-color .28s ease, border-color .28s ease, box-shadow .28s ease;
 }
 .story-research.is-tapped .research-panel {
