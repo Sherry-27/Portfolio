@@ -464,7 +464,7 @@ if(finePointer){
     item.addEventListener("pointerleave",()=>item.style.removeProperty("transform"));
   });
 
-  document.querySelectorAll(".timeline li, .credentials > div, .contact-card, .story-note").forEach(item=>{
+  document.querySelectorAll(".timeline li, .credentials > div, .contact-card, .story-note, .story-research li").forEach(item=>{
     item.addEventListener("pointermove",event=>{
       const rect=item.getBoundingClientRect();
       item.style.setProperty("--spot-x",`${event.clientX-rect.left}px`);
