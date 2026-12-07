@@ -597,7 +597,19 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
 .story-research { margin-top: clamp(28px, 4vw, 48px); padding-top: 24px; border-top: 1px solid var(--line); }
 .story-research h3 { margin: 0; font: 400 clamp(1.85rem, 3.5vw, 2.6rem)/1.1 var(--serif); }
 .story-research p { margin: 8px 0 16px; color: var(--muted); font-size: .88rem; }
-.story-research ul { display: grid; gap: 10px; margin: 0; padding-inline-start: 1.25rem; line-height: 1.55; }
+.story-research ul { display: grid; gap: 8px; margin: 0; padding: 0; line-height: 1.55; }
+.story-research li {
+  list-style-position: inside;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: var(--text);
+}
+@media (hover: hover) and (pointer: fine) {
+  .story-research li:hover { background-color: rgba(255, 145, 188, .22); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .story-research li { transition: background-color .22s ease; }
+}
 
 .photo-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: end; }
 .photo-card { margin: 0; overflow: hidden; border-radius: 22px; background: var(--panel); }
