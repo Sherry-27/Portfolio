@@ -1,12 +1,11 @@
 const revealItems=[...document.querySelectorAll(".reveal")];
-document.querySelectorAll(".story-research li").forEach(item => {
+document.querySelectorAll(".story-research").forEach(item => {
   let resetTimer;
-  item.addEventListener("click", event => {
-    const touch = event.pointerType === "touch" || event.sourceCapabilities?.firesTouchEvents;
-    if (!touch && window.matchMedia("(any-hover: hover)").matches) return;
+  item.addEventListener("pointerup", event => {
+    if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
     item.classList.add("is-tapped");
     clearTimeout(resetTimer);
-    resetTimer = setTimeout(() => item.classList.remove("is-tapped"), 500);
+    resetTimer = setTimeout(() => item.classList.remove("is-tapped"), 650);
   });
 });
 const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -474,7 +473,7 @@ if(finePointer){
     item.addEventListener("pointerleave",()=>item.style.removeProperty("transform"));
   });
 
-  document.querySelectorAll(".timeline li, .credentials > div, .contact-card, .story-note, .story-research li").forEach(item=>{
+  document.querySelectorAll(".timeline li, .credentials > div, .contact-card, .story-note, .story-research").forEach(item=>{
     item.addEventListener("pointermove",event=>{
       const rect=item.getBoundingClientRect();
       item.style.setProperty("--spot-x",`${event.clientX-rect.left}px`);
