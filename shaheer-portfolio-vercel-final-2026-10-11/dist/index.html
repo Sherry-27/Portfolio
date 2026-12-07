@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230c0d0d'/%3E%3Cpath d='M8 22V9l8 8 8-8v13' fill='none' stroke='%23d6ff63' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=six-projects-20261028">
+  <link rel="stylesheet" href="styles.css?v=research-story">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -138,9 +138,9 @@
                   <div class="project-system-panel" data-system-panel="build" hidden>
                     <div class="build-steps">
                       <div><span>01 / PROBLEM</span><strong>Handoff lost context</strong><p>The customer had to repeat the conversation.</p></div>
-                      <div><span>02 / DECISION</span><strong>Persist call state</strong><p>Keep customer, intent and tool results together.</p></div>
+                      <div><span>02 / DECISION</span><strong>Make booking retries safe</strong><p>Store call state in SQLite and use idempotent writes to prevent duplicate bookings when a request is retried.</p></div>
                       <div><span>03 / TRADE-OFF</span><strong>More coordination</strong><p>Streaming and tools need careful state handling.</p></div>
-                      <div><span>04 / RESULT</span><strong>Warm escalation</strong><p>The human receives a private briefing first.</p></div>
+                      <div><span>04 / RESULT</span><strong>Tested call flows</strong><p>Validated the system with 32 HTTP and WebSocket tests. Human agents get a private briefing before taking over.</p></div>
                     </div>
                   </div>
                 </div>
@@ -445,7 +445,7 @@
         <ol class="timeline reveal">
           <li>
             <time>MAY 2026 - SEP 2026</time>
-            <div><strong>AI Chatbot Engineer</strong><span>Tynovate Studio / Remote</span><p>Built enterprise document intelligence, RAG evaluation, streaming APIs, observability, and deployment.</p></div>
+            <div><strong>AI Chatbot Engineer</strong><span>Tynovate Studio / Remote</span><p>Built NexusChat, an enterprise chatbot that searched 100+ documents using hybrid retrieval and Jina reranking. Built streaming APIs and worked on RAG evaluation, observability, and deployment.</p></div>
           </li>
           <li>
             <time>NOV 2024 - DEC 2024</time>
@@ -461,6 +461,14 @@
           </li>
         </ol>
       </div>
+      <section class="story-research reveal" aria-labelledby="research-title">
+        <h3 id="research-title">Selected research manuscripts</h3>
+        <p>Both completed · pending submission</p>
+        <ul>
+          <li>When Reranking Backfires: Rank-Agreement Gating for Multi-Hop Retrieval</li>
+          <li>Analytical Evaluation of a Lightweight PDCA Cycle for Software Testing Process Improvement in DocIQ</li>
+        </ul>
+      </section>
     </section>
 
     <section class="section photo-section" id="photos" aria-labelledby="photos-title">
