@@ -852,6 +852,15 @@ footer:hover > span { color: #d0d2ca; }
   .toolkit-title.mobile-motion .section-number {
     transition: transform .42s cubic-bezier(.2,.75,.2,1), color .35s ease, text-shadow .35s ease, letter-spacing .35s ease;
   }
+  :is(.section-head, .toolkit-title).mobile-tap-target {
+    border-radius: 20px;
+    transition: transform .22s ease, background-color .22s ease, box-shadow .22s ease, opacity .72s ease;
+  }
+  :is(.section-head, .toolkit-title).mobile-tap-target.is-tap-active {
+    transform: translateY(-3px);
+    background-color: rgba(255, 145, 188, .08);
+    box-shadow: 0 0 0 1px rgba(255, 145, 188, .3);
+  }
   .section-head.mobile-motion.is-mobile-active .section-number,
   .toolkit-title.mobile-motion.is-mobile-active .section-number {
     letter-spacing: .15em;
