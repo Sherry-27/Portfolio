@@ -597,37 +597,33 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
 .story-research { margin-top: clamp(28px, 4vw, 48px); padding-top: 24px; border-top: 1px solid var(--line); }
 .story-research h3 { margin: 0; font: 400 clamp(1.85rem, 3.5vw, 2.6rem)/1.1 var(--serif); }
 .story-research p { margin: 8px 0 16px; color: var(--muted); font-size: .88rem; }
-.story-research ul { display: grid; gap: 8px; margin: 0; padding: 0; line-height: 1.55; }
-.story-research li {
-  position: relative;
-  isolation: isolate;
-  list-style-position: inside;
+.story-research ul { display: grid; gap: 12px; margin: 0; padding: 0; line-height: 1.55; list-style: none; }
+.research-card {
+  display: block;
   padding: 10px 14px;
   border: 1px solid var(--line);
   border-radius: 14px;
   color: var(--text);
+  pointer-events: none;
+  transition: transform .22s ease, background-color .22s ease, border-color .22s ease, box-shadow .22s ease;
 }
-@media (hover: hover) and (pointer: fine) {
-  .story-research li::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 145, 188, .26), transparent 75%);
-    opacity: 0;
-  }
-  .story-research li:hover {
+.story-research li.is-tapped .research-card {
+  transform: translateY(-6px);
+  background-color: rgba(255, 145, 188, .18);
+  border-color: rgba(255, 145, 188, .44);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .18);
+}
+@media (any-hover: hover) {
+  .story-research li:hover .research-card {
+    transform: translateY(-6px);
+    background-color: rgba(255, 145, 188, .18);
+    background-image: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 145, 188, .14), transparent 75%);
     border-color: rgba(255, 145, 188, .44);
     box-shadow: 0 10px 26px rgba(0, 0, 0, .18);
   }
-  .story-research li:hover::before { opacity: 1; }
 }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .story-research li { transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease; }
-  .story-research li::before { transition: opacity .22s ease; }
-  .story-research li:hover { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) {
+  .research-card { transition: none; }
 }
 
 .photo-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: end; }

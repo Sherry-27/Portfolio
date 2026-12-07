@@ -1,4 +1,14 @@
 const revealItems=[...document.querySelectorAll(".reveal")];
+document.querySelectorAll(".story-research li").forEach(item => {
+  let resetTimer;
+  item.addEventListener("click", event => {
+    const touch = event.pointerType === "touch" || event.sourceCapabilities?.firesTouchEvents;
+    if (!touch && window.matchMedia("(any-hover: hover)").matches) return;
+    item.classList.add("is-tapped");
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => item.classList.remove("is-tapped"), 500);
+  });
+});
 const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer=window.matchMedia("(any-pointer: fine)").matches;
 const hoverPointer=window.matchMedia("(any-hover: hover)").matches;
