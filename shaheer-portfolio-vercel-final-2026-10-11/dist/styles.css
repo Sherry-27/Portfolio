@@ -627,7 +627,14 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
     --research-shadow: 0 8px 22px rgba(0, 0, 0, .14);
   }
   .story-research:hover .research-panel {
-    background-image: radial-gradient(430px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 145, 188, .09), transparent 68%);
+    background-image: radial-gradient(430px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 145, 188, .16), transparent 68%);
+  }
+}
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
+  .research-panel {
+    transform: translate3d(var(--research-drift, 0px), var(--research-lift, 0px), 0)
+      perspective(900px) rotateX(var(--research-tilt-x, 0deg)) rotateY(var(--research-tilt-y, 0deg));
+    transition-duration: .18s, .28s, .28s, .28s, .28s;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -474,14 +474,30 @@ if(finePointer){
   });
 
   document.querySelectorAll(".timeline li, .credentials > div, .contact-card, .story-note, .story-research").forEach(item=>{
+    const isResearch = item.classList.contains("story-research");
     item.addEventListener("pointermove",event=>{
+      if (isResearch && event.pointerType === "touch") return;
       const rect=item.getBoundingClientRect();
-      item.style.setProperty("--spot-x",`${event.clientX-rect.left}px`);
-      item.style.setProperty("--spot-y",`${event.clientY-rect.top}px`);
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      item.style.setProperty("--spot-x", `${x}px`);
+      item.style.setProperty("--spot-y", `${y}px`);
+      if (isResearch && !reducedMotion) {
+        const horizontal = Math.max(-.5, Math.min(.5, x / rect.width - .5));
+        const vertical = Math.max(-.5, Math.min(.5, y / rect.height - .5));
+        item.style.setProperty("--research-drift", `${horizontal * 8}px`);
+        item.style.setProperty("--research-tilt-x", `${-vertical * 2.2}deg`);
+        item.style.setProperty("--research-tilt-y", `${horizontal * 2.2}deg`);
+      }
     },{passive:true});
     item.addEventListener("pointerleave",()=>{
       item.style.removeProperty("--spot-x");
       item.style.removeProperty("--spot-y");
+      if (isResearch) {
+        item.style.removeProperty("--research-drift");
+        item.style.removeProperty("--research-tilt-x");
+        item.style.removeProperty("--research-tilt-y");
+      }
     });
   });
 
