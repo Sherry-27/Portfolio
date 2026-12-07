@@ -601,24 +601,33 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
 .story-research ul { display: grid; gap: 8px; margin: 0; padding-inline-start: 1.25rem; line-height: 1.55; }
 .research-panel {
   padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--research-outline, transparent);
   border-block: 1px solid var(--line);
+  border-block-color: var(--research-outline, var(--line));
+  border-radius: var(--research-radius, 0);
   color: var(--text);
-  background-color: transparent;
-  transition: transform .38s cubic-bezier(.2,.7,.2,1), background-color .28s ease, border-color .28s ease, box-shadow .28s ease;
+  background-color: rgba(255, 145, 188, var(--research-tint, 0));
+  transform: translateY(var(--research-lift, 0px));
+  box-shadow: var(--research-shadow, none);
+  transition: transform .28s cubic-bezier(.2,.7,.2,1), background-color .28s ease, border-color .28s ease, border-radius .28s ease, box-shadow .28s ease;
 }
-.story-research.is-tapped .research-panel {
-  transform: translateY(-8px);
-  background-color: #33232d;
-  border-color: rgba(255, 145, 188, .44);
-  box-shadow: 0 10px 26px rgba(0, 0, 0, .18);
+.story-research.is-tapped {
+  --research-lift: -3px;
+  --research-tint: .09;
+  --research-outline: rgba(255, 145, 188, .3);
+  --research-radius: 22px;
+  --research-shadow: 0 8px 22px rgba(0, 0, 0, .14);
 }
 @media (any-hover: hover) {
+  .story-research:hover {
+    --research-lift: -3px;
+    --research-tint: .09;
+    --research-outline: rgba(255, 145, 188, .3);
+    --research-radius: 22px;
+    --research-shadow: 0 8px 22px rgba(0, 0, 0, .14);
+  }
   .story-research:hover .research-panel {
-    transform: translateY(-8px);
-    background-color: #33232d;
-    background-image: radial-gradient(240px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 145, 188, .14), transparent 75%);
-    border-color: rgba(255, 145, 188, .44);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, .18);
+    background-image: radial-gradient(430px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 145, 188, .09), transparent 68%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
