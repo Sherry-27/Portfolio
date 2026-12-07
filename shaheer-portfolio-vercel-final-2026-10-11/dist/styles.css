@@ -621,13 +621,13 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
 @media (any-hover: hover) {
   .story-research:hover {
     --research-lift: -3px;
-    --research-tint: .09;
+    --research-tint: 0;
     --research-outline: rgba(255, 145, 188, .3);
     --research-radius: 22px;
     --research-shadow: 0 8px 22px rgba(0, 0, 0, .14);
   }
   .story-research:hover .research-panel {
-    background-image: radial-gradient(430px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 145, 188, .16), transparent 68%);
+    background-image: radial-gradient(ellipse 34% 72% at var(--spot-x, 50%) var(--spot-y, 50%), rgba(255, 145, 188, .18), transparent 100%);
   }
 }
 @media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
