@@ -595,7 +595,11 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
 .timeline span { color: var(--muted); font-size: .86rem; }
 .timeline p { margin: 12px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.65; }
 .timeline .timeline-education { margin-top: 12px; }
-.story-research { margin-top: clamp(48px, 6vw, 72px); }
+.story-research {
+  margin-top: clamp(24px, 3vw, 36px);
+  padding-top: clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--line);
+}
 .story-research h3 { color: var(--text); overflow-wrap: anywhere; }
 .story-research h3 span { color: var(--lime); }
 .research-heading {
