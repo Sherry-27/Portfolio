@@ -594,7 +594,8 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
 .timeline strong { display: block; margin-bottom: 2px; font-size: 1.05rem; }
 .timeline span { color: var(--muted); font-size: .86rem; }
 .timeline p { margin: 12px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.65; }
-.story-research { margin-top: clamp(28px, 4vw, 48px); }
+.timeline .timeline-education { margin-top: 12px; }
+.story-research { margin-top: clamp(48px, 6vw, 72px); }
 .story-research h3 { color: var(--text); overflow-wrap: anywhere; }
 .story-research h3 span { color: var(--lime); }
 .research-heading {
@@ -602,8 +603,8 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: 16px 24px;
-  margin-bottom: 20px;
 }
+.research-intro { margin-bottom: 20px; }
 .research-heading p { margin: 0; color: var(--muted); font-size: .88rem; }
 @media (max-width: 680px) {
   .research-heading { grid-template-columns: minmax(0, 1fr); }
