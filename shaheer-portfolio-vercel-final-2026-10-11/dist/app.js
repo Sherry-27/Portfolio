@@ -458,19 +458,29 @@ if(finePointer){
     });
   });
 
-  document.querySelectorAll(".now-card, .tool-card, .photo-card, .story-note").forEach(item=>{
-    item.classList.add("cursor-tilt");
+  document.querySelectorAll(".now-card, .tool-card, .photo-card, .story-note, .story-research").forEach(item=>{
+    const researchPanel = item.querySelector(":scope > .research-panel");
+    const surface = researchPanel ?? item;
+    const isNote = item.classList.contains("story-note");
+    const tilt = isNote ? 1.2 : 2.2;
+    const lift = item.classList.contains("tool-card") ? 4 : 3;
+    const base = isNote ? "rotate(-1deg) " : "";
+    surface.classList.add("cursor-tilt");
     item.addEventListener("pointermove",event=>{
+      if (researchPanel && (event.pointerType === "touch" || reducedMotion)) return;
       const rect=item.getBoundingClientRect();
       const x=(event.clientX-rect.left)/rect.width-.5;
       const y=(event.clientY-rect.top)/rect.height-.5;
-      const isNote=item.classList.contains("story-note");
-      const tilt=isNote?1.2:2.2;
-      const lift=item.classList.contains("tool-card")?4:3;
-      const base=isNote?"rotate(-1deg) ":"";
-      item.style.transform=`${base}perspective(900px) rotateX(${-y*tilt}deg) rotateY(${x*tilt}deg) translateY(-${lift}px)`;
+      const transform = `${base}perspective(900px) rotateX(${-y*tilt}deg) rotateY(${x*tilt}deg) translateY(-${lift}px)`;
+      if (researchPanel) {
+        surface.style.setProperty("--research-pointer-transform", `translateX(${Math.max(-.5, Math.min(.5, x)) * 8}px) ${transform}`);
+      } else {
+        surface.style.transform = transform;
+      }
     },{passive:true});
-    item.addEventListener("pointerleave",()=>item.style.removeProperty("transform"));
+    item.addEventListener("pointerleave",()=>{
+      surface.style.removeProperty(researchPanel ? "--research-pointer-transform" : "transform");
+    });
   });
 
   document.querySelectorAll(".timeline li, .credentials > div, .contact-card, .story-note, .story-research").forEach(item=>{
@@ -482,22 +492,10 @@ if(finePointer){
       const y = event.clientY - rect.top;
       item.style.setProperty("--spot-x", `${x}px`);
       item.style.setProperty("--spot-y", `${y}px`);
-      if (isResearch && !reducedMotion) {
-        const horizontal = Math.max(-.5, Math.min(.5, x / rect.width - .5));
-        const vertical = Math.max(-.5, Math.min(.5, y / rect.height - .5));
-        item.style.setProperty("--research-drift", `${horizontal * 8}px`);
-        item.style.setProperty("--research-tilt-x", `${-vertical * 2.2}deg`);
-        item.style.setProperty("--research-tilt-y", `${horizontal * 2.2}deg`);
-      }
     },{passive:true});
     item.addEventListener("pointerleave",()=>{
       item.style.removeProperty("--spot-x");
       item.style.removeProperty("--spot-y");
-      if (isResearch) {
-        item.style.removeProperty("--research-drift");
-        item.style.removeProperty("--research-tilt-x");
-        item.style.removeProperty("--research-tilt-y");
-      }
     });
   });
 
