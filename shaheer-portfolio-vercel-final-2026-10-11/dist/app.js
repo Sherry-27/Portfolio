@@ -1,5 +1,5 @@
 const revealItems=[...document.querySelectorAll(".reveal")];
-document.querySelectorAll(".story-research").forEach(item => {
+document.querySelectorAll(".research-card").forEach(item => {
   let resetTimer;
   item.addEventListener("pointerup", event => {
     if (event.pointerType !== "touch" && event.pointerType !== "pen") return;
@@ -458,7 +458,7 @@ if(finePointer){
     });
   });
 
-  document.querySelectorAll(".now-card, .tool-card, .photo-card, .story-note, .story-research").forEach(item=>{
+  document.querySelectorAll(".now-card, .tool-card, .photo-card, .story-note, .research-card").forEach(item=>{
     const researchPanel = item.querySelector(":scope > .research-panel");
     const surface = researchPanel ?? item;
     const isNote = item.classList.contains("story-note");
@@ -473,7 +473,8 @@ if(finePointer){
       const y=(event.clientY-rect.top)/rect.height-.5;
       const transform = `${base}perspective(900px) rotateX(${-y*tilt}deg) rotateY(${x*tilt}deg) translateY(-${lift}px)`;
       if (researchPanel) {
-        surface.style.setProperty("--research-pointer-transform", `translateX(${Math.max(-.5, Math.min(.5, x)) * 8}px) ${transform}`);
+        const drift = Math.max(-.5, Math.min(.5, x)) * 12;
+        surface.style.setProperty("--research-pointer-transform", `translateX(${drift}px) ${transform}`);
       } else {
         surface.style.transform = transform;
       }
@@ -483,8 +484,8 @@ if(finePointer){
     });
   });
 
-  document.querySelectorAll(".timeline li, .credentials > div, .contact-card, .story-note, .story-research").forEach(item=>{
-    const isResearch = item.classList.contains("story-research");
+  document.querySelectorAll(".timeline li, .credentials > div, .contact-card, .story-note, .research-card").forEach(item=>{
+    const isResearch = item.classList.contains("research-card");
     item.addEventListener("pointermove",event=>{
       if (isResearch && event.pointerType === "touch") return;
       const rect=item.getBoundingClientRect();
