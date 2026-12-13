@@ -893,13 +893,16 @@ footer:hover > span { color: #d0d2ca; }
     transition: transform .42s cubic-bezier(.2,.75,.2,1), color .35s ease, text-shadow .35s ease, letter-spacing .35s ease;
   }
   :is(.section-head, .toolkit-title).mobile-tap-target {
-    border-radius: 20px;
-    transition: transform .22s ease, background-color .22s ease, box-shadow .22s ease, opacity .72s ease;
+    padding: clamp(16px, 2.5vw, 26px);
+    border: 1px solid transparent;
+    border-radius: 22px;
+    transition: transform .28s cubic-bezier(.2,.7,.2,1), background-color .28s ease, border-color .28s ease, box-shadow .28s ease, opacity .72s ease;
   }
   :is(.section-head, .toolkit-title).mobile-tap-target.is-tap-active {
     transform: translateY(-3px);
-    background-color: rgba(255, 145, 188, .08);
-    box-shadow: 0 0 0 1px rgba(255, 145, 188, .3);
+    background-color: rgba(255, 145, 188, .09);
+    border-color: rgba(255, 145, 188, .3);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .14);
   }
   .section-head.mobile-motion.is-mobile-active .section-number,
   .toolkit-title.mobile-motion.is-mobile-active .section-number {
@@ -1163,6 +1166,8 @@ footer:hover > span { color: #d0d2ca; }
   .photo-card:hover figcaption span, .photo-card:hover figcaption p { transform: none; }
   .photo-square { margin: 0; }
   .toolkit-title { align-items: flex-start; flex-direction: column; }
+  .toolkit-title.mobile-tap-target { gap: 16px; }
+  .toolkit-title.mobile-tap-target > .section-number { margin-bottom: 0; }
   .toolkit-grid { gap: 8px; }
   .tool-card { flex: 1 1 calc(50% - 8px); min-width: 0; min-height: 50px; padding: 8px 10px 8px 8px; }
   .tool-mark { width: 28px; height: 28px; flex-basis: 28px; }
