@@ -424,6 +424,7 @@ if(finePointer){
   document.querySelectorAll(".work-section .section-head, .story-section .section-head, .photo-section .section-head, .toolkit-title, .research-intro").forEach(target=>{
     const head = target.querySelector(":scope > .research-heading") ?? target;
     const isResearch = head !== target;
+    const motionScale = isResearch ? 2 : 1;
     head.classList.add("interactive-section-head");
     const lead=head.querySelector(":scope > div");
     const label=head.querySelector(".section-number");
@@ -434,10 +435,10 @@ if(finePointer){
     let headY=0;
 
     const paintHead=()=>{
-      if(lead)lead.style.transform=`translate3d(${headX*7}px, ${headY*4}px, 0)`;
-      if(label)label.style.transform=`translate3d(${-headX*4}px, ${-headY*3}px, 0)`;
-      if(title)title.style.transform=`translate3d(${headX*2}px, ${headY*2}px, 0)`;
-      if(copy)copy.style.transform=`translate3d(${-headX*8}px, ${-headY*5}px, 0)`;
+      if(lead && !isResearch)lead.style.transform=`translate3d(${headX*7}px, ${headY*4}px, 0)`;
+      if(label)label.style.transform=`translate3d(${-headX*4*motionScale}px, ${-headY*3*motionScale}px, 0)`;
+      if(title)title.style.transform=`translate3d(${headX*(isResearch ? 12 : 2)}px, ${headY*2*motionScale}px, 0)`;
+      if(copy)copy.style.transform=`translate3d(${-headX*8*motionScale}px, ${-headY*5*motionScale}px, 0)`;
       headFrame=null;
     };
 
@@ -467,8 +468,9 @@ if(finePointer){
     const researchPanel = item.querySelector(":scope > .research-panel");
     const surface = researchPanel ?? item;
     const isNote = item.classList.contains("story-note");
-    const tilt = isNote ? 1.2 : 2.2;
-    const lift = item.classList.contains("tool-card") ? 4 : 3;
+    const isResearchIntro = item.classList.contains("research-intro");
+    const tilt = isResearchIntro ? 3.2 : isNote ? 1.2 : 2.2;
+    const lift = isResearchIntro ? 5 : item.classList.contains("tool-card") ? 4 : 3;
     const base = isNote ? "rotate(-1deg) " : "";
     surface.classList.add("cursor-tilt");
     item.addEventListener("pointermove",event=>{
@@ -478,7 +480,7 @@ if(finePointer){
       const y=(event.clientY-rect.top)/rect.height-.5;
       const transform = `${base}perspective(900px) rotateX(${-y*tilt}deg) rotateY(${x*tilt}deg) translateY(-${lift}px)`;
       if (researchPanel) {
-        const drift = Math.max(-.5, Math.min(.5, x)) * 12;
+        const drift = Math.max(-.5, Math.min(.5, x)) * (isResearchIntro ? 20 : 12);
         surface.style.setProperty("--research-pointer-transform", `translateX(${drift}px) ${transform}`);
       } else {
         surface.style.transform = transform;
