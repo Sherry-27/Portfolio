@@ -401,7 +401,7 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
   align-items: end;
   margin-bottom: clamp(48px, 7vw, 82px);
 }
-.interactive-section-head::before {
+.interactive-section-head:not(.research-heading)::before {
   content: "";
   position: absolute;
   inset: -24px;
@@ -414,7 +414,7 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
   transition: opacity .28s ease, transform .28s ease, border-color .28s ease;
   pointer-events: none;
 }
-.interactive-section-head:hover::before {
+.interactive-section-head:not(.research-heading):hover::before {
   opacity: 1;
   transform: scale(1);
   border-color: rgba(255,145,188,.08);
@@ -422,7 +422,7 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
 .interactive-section-head > div,
 .interactive-section-head > p,
 .interactive-section-head .section-number,
-.interactive-section-head h2 {
+.interactive-section-head :is(h2, h3) {
   will-change: transform;
   transition: transform .2s ease-out, color .25s ease, text-shadow .25s ease, letter-spacing .25s ease;
 }
@@ -613,6 +613,15 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
 }
 .research-intro { margin-bottom: 20px; }
 .research-heading p { margin: 0; color: var(--muted); font-size: .88rem; }
+@media (any-hover: hover) {
+  .research-intro:hover .research-heading.interactive-section-head .section-number {
+    letter-spacing: .16em;
+    text-shadow: 0 0 18px rgba(255,145,188,.3);
+  }
+  .research-intro:hover .research-heading.interactive-section-head h3 { color: #fffaf2; }
+  .research-intro:hover .research-heading.interactive-section-head h3 span { text-shadow: 0 0 24px rgba(214,255,99,.16); }
+  .research-intro:hover .research-heading.interactive-section-head > p { color: rgba(246,240,231,.82); }
+}
 @media (max-width: 680px) {
   .research-heading { grid-template-columns: minmax(0, 1fr); }
 }
@@ -660,6 +669,8 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
 }
 @media (prefers-reduced-motion: reduce) {
   .research-panel { transition: none; }
+  .research-heading.interactive-section-head > *,
+  .research-heading.interactive-section-head :is(.section-number, h3) { transition: none; }
 }
 
 .photo-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 18px; align-items: end; }

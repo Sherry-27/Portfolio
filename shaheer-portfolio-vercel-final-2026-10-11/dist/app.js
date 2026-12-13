@@ -421,11 +421,13 @@ if(finePointer){
     });
   }
 
-  document.querySelectorAll(".work-section .section-head, .story-section .section-head, .photo-section .section-head, .toolkit-title").forEach(head=>{
+  document.querySelectorAll(".work-section .section-head, .story-section .section-head, .photo-section .section-head, .toolkit-title, .research-intro").forEach(target=>{
+    const head = target.querySelector(":scope > .research-heading") ?? target;
+    const isResearch = head !== target;
     head.classList.add("interactive-section-head");
     const lead=head.querySelector(":scope > div");
     const label=head.querySelector(".section-number");
-    const title=head.querySelector("h2");
+    const title=head.querySelector("h2, h3");
     const copy=head.querySelector(":scope > p");
     let headFrame=null;
     let headX=0;
@@ -439,15 +441,18 @@ if(finePointer){
       headFrame=null;
     };
 
-    head.addEventListener("pointermove",event=>{
-      const rect=head.getBoundingClientRect();
+    target.addEventListener("pointermove",event=>{
+      if (isResearch && (reducedMotion || event.pointerType === "touch")) return;
+      const rect=target.getBoundingClientRect();
       headX=(event.clientX-rect.left)/rect.width-.5;
       headY=(event.clientY-rect.top)/rect.height-.5;
-      head.style.setProperty("--spot-x",`${event.clientX-rect.left}px`);
-      head.style.setProperty("--spot-y",`${event.clientY-rect.top}px`);
+      if (!isResearch) {
+        head.style.setProperty("--spot-x",`${event.clientX-rect.left}px`);
+        head.style.setProperty("--spot-y",`${event.clientY-rect.top}px`);
+      }
       if(!headFrame)headFrame=requestAnimationFrame(paintHead);
     },{passive:true});
-    head.addEventListener("pointerleave",()=>{
+    target.addEventListener("pointerleave",()=>{
       if(headFrame)cancelAnimationFrame(headFrame);
       headFrame=null;
       headX=0;
