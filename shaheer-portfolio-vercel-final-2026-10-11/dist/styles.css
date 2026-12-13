@@ -140,12 +140,13 @@ img { display: block; max-width: 100%; }
 }
 
 .site-shell {
+  --section-space: clamp(72px, 6vw, 88px);
   width: min(1060px, calc(100% - 64px));
   margin: 0 auto;
 }
 .section {
   position: relative;
-  padding: clamp(72px, 6vw, 88px) 0;
+  padding: var(--section-space) 0;
   border-bottom: 1px solid var(--line);
 }
 .hero {
@@ -596,8 +597,8 @@ h1 em.hero-line:hover { text-shadow: 0 0 38px rgba(214,255,99,.22); }
 .timeline p { margin: 12px 0 0; color: var(--muted); font-size: .9rem; line-height: 1.65; }
 .timeline .timeline-education { margin-top: 12px; }
 .story-research {
-  margin-top: clamp(24px, 3vw, 36px);
-  padding-top: clamp(24px, 3vw, 36px);
+  margin-top: var(--section-space);
+  padding-top: var(--section-space);
   border-top: 1px solid var(--line);
 }
 .story-research h3 { color: var(--text); overflow-wrap: anywhere; }
@@ -1069,8 +1070,7 @@ footer:hover > span { color: #d0d2ca; }
   .rail-link { flex: 1; padding: 5px 2px; }
   .rail-link::before { left: 50%; top: auto; bottom: -7px; width: 0; height: 3px; transform: translateX(-50%); transition: width .2s ease; }
   .rail-link.active::before { width: 28px; height: 3px; }
-  .site-shell { width: min(100% - 28px, 600px); }
-  .section { padding: 48px 0; }
+  .site-shell { --section-space: 48px; width: min(100% - 28px, 600px); }
   .hero { min-height: auto; padding-top: 40px; }
   h1 { font-size: clamp(3.45rem, 17vw, 5.5rem); }
   .hero-lede { font-size: 1rem; }
